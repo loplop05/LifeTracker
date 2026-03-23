@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dayframe — Lifestyle OS</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">Day<span>frame</span></div>
+    <nav class="nav">
+      <div class="nav-section">Overview</div>
+      <div class="nav-item active" onclick="switchView('dashboard')">
+        <span class="nav-icon">◈</span> Dashboard
+      </div>
+      <div class="nav-section">Life Areas</div>
+      <div class="nav-item" onclick="switchView('schedule')">
+        <span class="nav-icon">◷</span> Schedule
+      </div>
+      <div class="nav-item" onclick="switchView('fitness')">
+        <span class="nav-icon">◎</span> Fitness
+      </div>
+      <div class="nav-item" onclick="switchView('nutrition')">
+        <span class="nav-icon">◐</span> Nutrition
+      </div>
+      <div class="nav-item" onclick="switchView('academic')">
+        <span class="nav-icon">◧</span> Academic
+      </div>
+      <div class="nav-item" onclick="switchView('learning')">
+        <span class="nav-icon">◈</span> Learning Board
+      </div>
+      <div class="nav-item" onclick="switchView('spending')">
+        <span class="nav-icon">◉</span> Spending
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-pill">
+        <div class="avatar">A</div>
+        <div>
+          <div class="user-name">Alex</div>
+          <div class="user-plan">Year 2 · CS</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <span class="topbar-date">Monday, March 23</span>
+        <span class="topbar-day">Week 9 · Spring Semester</span>
+      </div>
+      <div class="spacer"></div>
+      <div class="pill-badge today">Today</div>
+      <div class="pill-badge" id="view-label">Dashboard</div>
+      <button class="add-btn" onclick="showQuickAdd()">+ Add</button>
+    </div>
+
+    <div class="content" id="content-area">
+
+      <!-- DASHBOARD VIEW -->
+      <div class="view-content active" id="view-dashboard">
+
+        <!-- Stats row -->
+        <div class="grid-4">
+          <div class="stat-card">
+            <div class="stat-label">Calories today</div>
+            <div class="stat-value" style="color: var(--accent-amber)">1,640</div>
+            <div class="stat-sub">Goal: 2,100 · 78%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Week spend</div>
+            <div class="stat-value" style="color: var(--accent-rose)">JD 42.50</div>
+            <div class="stat-sub trend-up">↑ 8% vs last week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Workouts done</div>
+            <div class="stat-value" style="color: var(--accent-green)">3 / 5</div>
+            <div class="stat-sub">2 remaining this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Tasks in progress</div>
+            <div class="stat-value" style="color: var(--accent-purple)">4</div>
+            <div class="stat-sub">1 due tomorrow</div>
+          </div>
+        </div>
+
+        <!-- Insight -->
+        <div class="insight">
+          <div class="insight-icon">◈</div>
+          <div class="insight-text">
+            <strong>Good pace this week.</strong> You've spent 36% of your budget on Food — slightly above your 30% target. Consider meal prepping Wednesday to reduce dining out costs. Your next lecture is <strong>Data Structures at 10:00</strong>.
+          </div>
+        </div>
+
+        <!-- Main grid -->
+        <div class="grid-3">
+
+          <!-- Today's Schedule -->
+          <div class="card" style="grid-column: 1 / 2">
+            <div class="card-header">
+              <div class="card-title">Today's Schedule</div>
+              <div class="card-action" onclick="switchView('schedule')">full view →</div>
+            </div>
+            <div class="timeline">
+              <div class="time-block">
+                <div class="time-label">08:00</div>
+                <div class="time-dot study"></div>
+                <div class="time-content">
+                  <div class="time-event">Linear Algebra Lecture</div>
+                  <div class="time-meta">Room A204 · 90 min</div>
+                  <span class="time-tag tag-academic">Academic</span>
+                </div>
+              </div>
+              <div class="time-block">
+                <div class="time-label">10:00</div>
+                <div class="time-dot"></div>
+                <div class="time-content">
+                  <div class="time-event">Data Structures Lecture</div>
+                  <div class="time-meta">Hall B · 90 min</div>
+                  <span class="time-tag tag-academic">Academic</span>
+                </div>
+              </div>
+              <div class="time-block">
+                <div class="time-label">12:30</div>
+                <div class="time-dot nutrition"></div>
+                <div class="time-content">
+                  <div class="time-event">Lunch — Grilled chicken wrap</div>
+                  <div class="time-meta">~580 kcal · 42g protein</div>
+                  <span class="time-tag tag-meal">Meal</span>
+                </div>
+              </div>
+              <div class="time-block">
+                <div class="time-label">14:00</div>
+                <div class="time-dot active"></div>
+                <div class="time-content">
+                  <div class="time-event">Gym — Push Day</div>
+                  <div class="time-meta">45 min · Chest, Shoulders, Triceps</div>
+                  <span class="time-tag tag-fitness">Fitness</span>
+                </div>
+              </div>
+              <div class="time-block">
+                <div class="time-label">16:30</div>
+                <div class="time-dot study"></div>
+                <div class="time-content">
+                  <div class="time-event">Python — OOP Module</div>
+                  <div class="time-meta">Self-study · 65% complete</div>
+                  <span class="time-tag tag-study">Learning</span>
+                </div>
+              </div>
+              <div class="time-block">
+                <div class="time-label">19:00</div>
+                <div class="time-dot nutrition"></div>
+                <div class="time-content">
+                  <div class="time-event">Dinner — Salmon + rice</div>
+                  <div class="time-meta">~650 kcal · 48g protein</div>
+                  <span class="time-tag tag-meal">Meal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle col: Nutrition + Fitness -->
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Nutrition</div>
+                <div class="card-action" onclick="switchView('nutrition')">log →</div>
+              </div>
+              <div class="cal-ring-wrap">
+                <div class="ring-container">
+                  <svg class="ring-svg" width="70" height="70" viewBox="0 0 70 70">
+                    <circle cx="35" cy="35" r="28" fill="none" stroke="#2a2a32" stroke-width="6"/>
+                    <circle cx="35" cy="35" r="28" fill="none" stroke="#fbbf24" stroke-width="6"
+                      stroke-dasharray="175.9" stroke-dashoffset="38.7" stroke-linecap="round"/>
+                  </svg>
+                  <div class="ring-center">
+                    <div class="ring-val">1640</div>
+                    <div class="ring-unit">kcal</div>
+                  </div>
+                </div>
+                <div class="cal-stats">
+                  <div class="cal-stat-row">
+                    <span class="cal-stat-label">Goal</span>
+                    <span class="cal-stat-val">2,100</span>
+                  </div>
+                  <div class="cal-stat-row">
+                    <span class="cal-stat-label">Remaining</span>
+                    <span class="cal-stat-val" style="color:var(--accent-amber)">460</span>
+                  </div>
+                  <div class="cal-stat-row">
+                    <span class="cal-stat-label">Burned</span>
+                    <span class="cal-stat-val" style="color:var(--accent-rose)">320</span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="macro-bar">
+                  <div class="macro-fill" style="width: 58%; background: var(--accent-rose); display: inline-block;"></div>
+                  <div class="macro-fill" style="width: 28%; background: var(--accent-amber); display: inline-block;"></div>
+                  <div class="macro-fill" style="width: 14%; background: var(--accent-blue); display: inline-block;"></div>
+                </div>
+                <div class="macro-labels">
+                  <div class="macro-label">Protein <span>116g</span></div>
+                  <div class="macro-label">Carbs <span>172g</span></div>
+                  <div class="macro-label">Fat <span>48g</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">This Week's Training</div>
+                <div class="card-action" onclick="switchView('fitness')">details →</div>
+              </div>
+              <div class="workout-day-row">
+                <div class="day-pill active"><span>M</span></div>
+                <div class="workout-info">
+                  <div class="workout-type">Push Day</div>
+                  <div class="workout-dur">45 min · Today</div>
+                </div>
+                <div class="workout-check">◷</div>
+              </div>
+              <div class="workout-day-row">
+                <div class="day-pill rest"><span>T</span></div>
+                <div class="workout-info">
+                  <div class="workout-type">Rest</div>
+                  <div class="workout-dur">Active recovery</div>
+                </div>
+                <div class="workout-check done">✓</div>
+              </div>
+              <div class="workout-day-row">
+                <div class="day-pill active"><span>W</span></div>
+                <div class="workout-info">
+                  <div class="workout-type">Pull Day</div>
+                  <div class="workout-dur">50 min</div>
+                </div>
+                <div class="workout-check done">✓</div>
+              </div>
+              <div class="workout-day-row">
+                <div class="day-pill rest"><span>T</span></div>
+                <div class="workout-info">
+                  <div class="workout-type">Rest</div>
+                  <div class="workout-dur">—</div>
+                </div>
+                <div class="workout-check">—</div>
+              </div>
+              <div class="workout-day-row">
+                <div class="day-pill active"><span>F</span></div>
+                <div class="workout-info">
+                  <div class="workout-type">Legs + Core</div>
+                  <div class="workout-dur">60 min</div>
+                </div>
+                <div class="workout-check">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right col: Spending + Quick kanban -->
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Spending Today</div>
+                <div class="card-action" onclick="switchView('spending')">full view →</div>
+              </div>
+              <div class="spend-row">
+                <div class="spend-icon" style="background: rgba(251,191,36,0.12)">☕</div>
+                <div class="spend-info">
+                  <div class="spend-name">Coffee</div>
+                  <div class="spend-cat">Food & Drink</div>
+                </div>
+                <div class="spend-amount neg">−JD 2.50</div>
+              </div>
+              <div class="spend-row">
+                <div class="spend-icon" style="background: rgba(96,165,250,0.12)">🚌</div>
+                <div class="spend-info">
+                  <div class="spend-name">Bus — University</div>
+                  <div class="spend-cat">Transport</div>
+                </div>
+                <div class="spend-amount neg">−JD 0.75</div>
+              </div>
+              <div class="spend-row">
+                <div class="spend-icon" style="background: rgba(251,113,133,0.12)">🍽</div>
+                <div class="spend-info">
+                  <div class="spend-name">Campus lunch</div>
+                  <div class="spend-cat">Food & Drink</div>
+                </div>
+                <div class="spend-amount neg">−JD 4.50</div>
+              </div>
+              <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size:12px; color: var(--muted)">Total today</span>
+                <span style="font-family:'DM Mono',monospace; font-size:15px; font-weight:600; color:var(--accent-rose)">−JD 7.75</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Learning — In Progress</div>
+                <div class="card-action" onclick="switchView('learning')">board →</div>
+              </div>
+              <div class="kanban-card" style="margin-bottom:8px; cursor:default;">
+                <div class="kanban-card-title">Python OOP</div>
+                <div class="kanban-card-meta">Self-study · Due Friday</div>
+                <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+              </div>
+              <div class="kanban-card" style="margin-bottom:8px; cursor:default;">
+                <div class="kanban-card-title">Algorithms Assignment 3</div>
+                <div class="kanban-card-meta">Due Wednesday · CS302</div>
+                <div class="progress-bar"><div class="progress-fill" style="width:40%; background: var(--accent-amber)"></div></div>
+              </div>
+              <div class="kanban-card" style="cursor:default;">
+                <div class="kanban-card-title">Git & GitHub Basics</div>
+                <div class="kanban-card-meta">Self-study · No deadline</div>
+                <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHEDULE VIEW -->
+      <div class="view-content" id="view-schedule">
+        <div class="section-title">Weekly Timetable</div>
+        <div class="card">
+          <div class="card-title">Courses this semester</div>
+          <div class="course-row">
+            <div class="course-color" style="background:var(--accent-blue)"></div>
+            <div>
+              <div class="course-name">CS302 — Data Structures</div>
+              <div class="course-time">Mon & Wed · 10:00–11:30 · Hall B</div>
+            </div>
+            <div class="course-next">Next: Today 10:00</div>
+          </div>
+          <div class="course-row">
+            <div class="course-color" style="background:var(--accent-purple)"></div>
+            <div>
+              <div class="course-name">MATH201 — Linear Algebra</div>
+              <div class="course-time">Mon & Thu · 08:00–09:30 · Room A204</div>
+            </div>
+            <div class="course-next">Next: Today 08:00</div>
+          </div>
+          <div class="course-row">
+            <div class="course-color" style="background:var(--accent-teal)"></div>
+            <div>
+              <div class="course-name">CS310 — Operating Systems</div>
+              <div class="course-time">Tue & Thu · 12:00–13:30 · Lab C</div>
+            </div>
+            <div class="course-next">Next: Tue 12:00</div>
+          </div>
+          <div class="course-row">
+            <div class="course-color" style="background:var(--accent-amber)"></div>
+            <div>
+              <div class="course-name">STAT205 — Probability</div>
+              <div class="course-time">Wed & Fri · 14:00–15:30 · Room D101</div>
+            </div>
+            <div class="course-next">Next: Wed 14:00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FITNESS VIEW -->
+      <div class="view-content" id="view-fitness">
+        <div class="section-title">Fitness Tracker</div>
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="stat-card">
+            <div class="stat-label">Workouts this week</div>
+            <div class="stat-value" style="color:var(--accent-rose)">3 / 5</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total volume</div>
+            <div class="stat-value" style="color:var(--accent-rose)">12,400kg</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Calories burned</div>
+            <div class="stat-value" style="color:var(--accent-amber)">860</div>
+            <div class="stat-sub">This week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Rest days used</div>
+            <div class="stat-value" style="color:var(--accent-blue)">2</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Weekly Plan</div>
+          <div class="workout-day-row">
+            <div class="day-pill today"><span>MON</span></div>
+            <div class="workout-info">
+              <div class="workout-type">Push Day — Chest · Shoulders · Triceps</div>
+              <div class="workout-dur">45 min · Bench, OHP, Dips, Lateral raises</div>
+            </div>
+            <div class="workout-check">→</div>
+          </div>
+          <div class="workout-day-row">
+            <div class="day-pill rest"><span>TUE</span></div>
+            <div class="workout-info">
+              <div class="workout-type">Active Recovery</div>
+              <div class="workout-dur">30 min walk or light stretching</div>
+            </div>
+            <div class="workout-check done">✓</div>
+          </div>
+          <div class="workout-day-row">
+            <div class="day-pill active"><span>WED</span></div>
+            <div class="workout-info">
+              <div class="workout-type">Pull Day — Back · Biceps</div>
+              <div class="workout-dur">50 min · Rows, Pull-ups, Curls</div>
+            </div>
+            <div class="workout-check done">✓</div>
+          </div>
+          <div class="workout-day-row">
+            <div class="day-pill rest"><span>THU</span></div>
+            <div class="workout-info">
+              <div class="workout-type">Rest Day</div>
+              <div class="workout-dur">Full recovery</div>
+            </div>
+            <div class="workout-check">—</div>
+          </div>
+          <div class="workout-day-row">
+            <div class="day-pill active"><span>FRI</span></div>
+            <div class="workout-info">
+              <div class="workout-type">Legs + Core</div>
+              <div class="workout-dur">60 min · Squats, RDL, Lunges, Planks</div>
+            </div>
+            <div class="workout-check">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NUTRITION VIEW -->
+      <div class="view-content" id="view-nutrition">
+        <div class="section-title">Nutrition Planner</div>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-title">Today's Meals</div>
+            <div class="meal-row">
+              <div>
+                <div class="meal-name">Breakfast — Oats + banana + eggs</div>
+                <div style="font-size:11px;color:var(--muted)">07:30 · 34g protein</div>
+              </div>
+              <div class="meal-cals">410 kcal</div>
+            </div>
+            <div class="meal-row">
+              <div>
+                <div class="meal-name">Lunch — Grilled chicken wrap</div>
+                <div style="font-size:11px;color:var(--muted)">12:30 · 42g protein</div>
+              </div>
+              <div class="meal-cals">580 kcal</div>
+            </div>
+            <div class="meal-row">
+              <div>
+                <div class="meal-name">Snack — Greek yogurt</div>
+                <div style="font-size:11px;color:var(--muted)">16:00 · 12g protein</div>
+              </div>
+              <div class="meal-cals">160 kcal</div>
+            </div>
+            <div class="meal-row">
+              <div>
+                <div class="meal-name">Dinner — Salmon + rice + broccoli</div>
+                <div style="font-size:11px;color:var(--muted)">19:00 · 48g protein</div>
+              </div>
+              <div class="meal-cals">650 kcal</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Calorie & Macro Summary</div>
+            <div class="cal-ring-wrap">
+              <div class="ring-container">
+                <svg class="ring-svg" width="70" height="70" viewBox="0 0 70 70">
+                  <circle cx="35" cy="35" r="28" fill="none" stroke="#2a2a32" stroke-width="6"/>
+                  <circle cx="35" cy="35" r="28" fill="none" stroke="#fbbf24" stroke-width="6"
+                    stroke-dasharray="175.9" stroke-dashoffset="38.7" stroke-linecap="round"/>
+                </svg>
+                <div class="ring-center">
+                  <div class="ring-val">1800</div>
+                  <div class="ring-unit">kcal</div>
+                </div>
+              </div>
+              <div class="cal-stats">
+                <div class="cal-stat-row"><span class="cal-stat-label">Target</span><span class="cal-stat-val">2,100</span></div>
+                <div class="cal-stat-row"><span class="cal-stat-label">Remaining</span><span class="cal-stat-val" style="color:var(--accent-amber)">300</span></div>
+                <div class="cal-stat-row"><span class="cal-stat-label">Protein goal</span><span class="cal-stat-val">160g</span></div>
+              </div>
+            </div>
+            <div class="macro-bar" style="height:6px; margin-top:4px;">
+              <div class="macro-fill" style="width:54%; background:var(--accent-rose); display:inline-block;"></div>
+              <div class="macro-fill" style="width:30%; background:var(--accent-amber); display:inline-block;"></div>
+              <div class="macro-fill" style="width:16%; background:var(--accent-blue); display:inline-block;"></div>
+            </div>
+            <div class="macro-labels" style="margin-top:8px;">
+              <div class="macro-label">Protein <span>136g / 160g</span></div>
+              <div class="macro-label">Carbs <span>188g</span></div>
+              <div class="macro-label">Fat <span>52g</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACADEMIC VIEW -->
+      <div class="view-content" id="view-academic">
+        <div class="section-title">Academic Overview</div>
+        <div class="card">
+          <div class="card-title">Assignments & Deadlines</div>
+          <div class="kanban-card" style="margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div class="kanban-card-title">Algorithms Assignment 3</div>
+              <span class="time-tag tag-academic">CS302</span>
+            </div>
+            <div class="kanban-card-meta">Due: Wednesday, Mar 25 · Graph algorithms</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:40%;background:var(--accent-amber)"></div></div>
+          </div>
+          <div class="kanban-card" style="margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div class="kanban-card-title">OS Lab Report — Scheduling</div>
+              <span class="time-tag tag-study">CS310</span>
+            </div>
+            <div class="kanban-card-meta">Due: Friday, Mar 28 · Lab 5</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:15%;background:var(--accent-rose)"></div></div>
+          </div>
+          <div class="kanban-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div class="kanban-card-title">Probability Problem Set 4</div>
+              <span class="time-tag tag-meal">STAT205</span>
+            </div>
+            <div class="kanban-card-meta">Due: Mon, Mar 30 · Chapters 6–7</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:70%;background:var(--accent-green)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEARNING BOARD VIEW -->
+      <div class="view-content" id="view-learning">
+        <div class="section-title">Learning Board</div>
+        <div class="kanban">
+          <div class="kanban-col">
+            <div class="kanban-col-header">
+              To Learn
+              <span class="col-badge badge-plan">4</span>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Python — Decorators</div>
+              <div class="kanban-card-meta">Self-study · No deadline</div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">SQL Fundamentals</div>
+              <div class="kanban-card-meta">Side project</div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Docker Basics</div>
+              <div class="kanban-card-meta">Devops track</div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">React — Hooks Deep Dive</div>
+              <div class="kanban-card-meta">Frontend exploration</div>
+            </div>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-header">
+              In Progress
+              <span class="col-badge badge-doing">3</span>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Python — OOP</div>
+              <div class="kanban-card-meta">Self-study · Due Friday</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Git & GitHub</div>
+              <div class="kanban-card-meta">No deadline</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Algorithms — Big-O</div>
+              <div class="kanban-card-meta">CS302 supplemental</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:50%;background:var(--accent-amber)"></div></div>
+            </div>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-header">
+              Mastered
+              <span class="col-badge badge-done">5</span>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Python — Variables & Types</div>
+              <div class="kanban-card-meta" style="color:var(--accent-green)">✓ Complete</div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Python — Loops & Functions</div>
+              <div class="kanban-card-meta" style="color:var(--accent-green)">✓ Complete</div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Linux — Basic Commands</div>
+              <div class="kanban-card-meta" style="color:var(--accent-green)">✓ Complete</div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">HTML & CSS Basics</div>
+              <div class="kanban-card-meta" style="color:var(--accent-green)">✓ Complete</div>
+            </div>
+            <div class="kanban-card">
+              <div class="kanban-card-title">Boolean Logic</div>
+              <div class="kanban-card-meta" style="color:var(--accent-green)">✓ Complete</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPENDING VIEW -->
+      <div class="view-content" id="view-spending">
+        <div class="section-title">Spending Tracker</div>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-title">March Total</div>
+            <div class="spend-total">JD 118.40</div>
+            <div class="spend-period">March 1–23 · 23 days</div>
+            <div style="margin-top:14px;">
+              <div class="cat-bar-row">
+                <div class="cat-name">Food</div>
+                <div class="cat-bar-track"><div class="cat-bar-fill" style="width:36%;background:var(--accent-amber)"></div></div>
+                <div class="cat-pct">36%</div>
+              </div>
+              <div class="cat-bar-row">
+                <div class="cat-name">Transport</div>
+                <div class="cat-bar-track"><div class="cat-bar-fill" style="width:18%;background:var(--accent-blue)"></div></div>
+                <div class="cat-pct">18%</div>
+              </div>
+              <div class="cat-bar-row">
+                <div class="cat-name">Books</div>
+                <div class="cat-bar-track"><div class="cat-bar-fill" style="width:22%;background:var(--accent-purple)"></div></div>
+                <div class="cat-pct">22%</div>
+              </div>
+              <div class="cat-bar-row">
+                <div class="cat-name">Health</div>
+                <div class="cat-bar-track"><div class="cat-bar-fill" style="width:12%;background:var(--accent-rose)"></div></div>
+                <div class="cat-pct">12%</div>
+              </div>
+              <div class="cat-bar-row">
+                <div class="cat-name">Other</div>
+                <div class="cat-bar-track"><div class="cat-bar-fill" style="width:12%;background:var(--muted)"></div></div>
+                <div class="cat-pct">12%</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Log a Transaction</div>
+            <div class="quick-log" style="flex-direction:column;">
+              <input type="text" placeholder="What did you spend on?" id="spend-desc"/>
+              <div style="display:flex;gap:8px;">
+                <input type="number" placeholder="Amount (JD)" id="spend-amt" style="flex:1;"/>
+                <select id="spend-cat">
+                  <option>Food & Drink</option>
+                  <option>Transport</option>
+                  <option>Books</option>
+                  <option>Entertainment</option>
+                  <option>Health</option>
+                  <option>Utilities</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <button onclick="logSpend()">+ Log transaction</button>
+            </div>
+            <div id="spend-log-msg" style="font-size:12px;color:var(--accent-teal);margin-top:4px;"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent Transactions</div>
+          <div id="transactions">
+            <div class="spend-row">
+              <div class="spend-icon" style="background:rgba(251,191,36,0.12)">☕</div>
+              <div class="spend-info"><div class="spend-name">Coffee — University café</div><div class="spend-cat">Food & Drink · Today</div></div>
+              <div class="spend-amount neg">−JD 2.50</div>
+            </div>
+            <div class="spend-row">
+              <div class="spend-icon" style="background:rgba(96,165,250,0.12)">🚌</div>
+              <div class="spend-info"><div class="spend-name">Bus to university</div><div class="spend-cat">Transport · Today</div></div>
+              <div class="spend-amount neg">−JD 0.75</div>
+            </div>
+            <div class="spend-row">
+              <div class="spend-icon" style="background:rgba(251,113,133,0.12)">🍽</div>
+              <div class="spend-info"><div class="spend-name">Campus lunch</div><div class="spend-cat">Food & Drink · Today</div></div>
+              <div class="spend-amount neg">−JD 4.50</div>
+            </div>
+            <div class="spend-row">
+              <div class="spend-icon" style="background:rgba(167,139,250,0.12)">📚</div>
+              <div class="spend-info"><div class="spend-name">Algorithm Design textbook</div><div class="spend-cat">Books · Mar 20</div></div>
+              <div class="spend-amount neg">−JD 18.00</div>
+            </div>
+            <div class="spend-row">
+              <div class="spend-icon" style="background:rgba(45,212,191,0.12)">🏋</div>
+              <div class="spend-info"><div class="spend-name">Gym membership — March</div><div class="spend-cat">Health · Mar 1</div></div>
+              <div class="spend-amount neg">−JD 14.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
